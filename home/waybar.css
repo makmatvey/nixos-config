@@ -1,0 +1,20 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+}
+window#waybar { background: #121f35; color: #c2d3ee; border-radius: 9px; }
+#workspaces { margin: 4px; }
+#workspaces button { padding: 0 10px; margin-right: 2px; color: #859bbd; border-radius: 6px; }
+#workspaces button:hover { background: #233754; box-shadow: none; }
+#workspaces button.active { background: #92bafa; color: #101a2b; }
+#workspaces button.urgent { background: #ef8794; color: #101a2b; }
+#window { color: #96a8c7; }
+#clock { color: #e1edff; font-weight: 700; }
+#language, #custom-bell { color: #93bcff; }
+#custom-bell { padding-right: 16px; }
+#pulseaudio.muted, #network.disconnected { color: #ef9ca6; }
+tooltip { background: #172844; border-radius: 8px; }
+tooltip label { color: #dceaff; }

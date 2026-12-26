@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -eu
+export PATH="$HOME/.nix-profile/bin:/etc/profiles/per-user/$USER/bin:$PATH"
+export XDG_CURRENT_DESKTOP=Hyprland
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE
+start() {
+    local name="$1"
+    shift
+    if systemctl --user is-active --quiet "desktop-$name.service"; then return; fi
+    systemd-run --user --collect --quiet --unit="desktop-$name" \
+        --setenv="PATH=$PATH" --setenv="WAYLAND_DISPLAY=$WAYLAND_DISPLAY" \
+        --setenv="HYPRLAND_INSTANCE_SIGNATURE=$HYPRLAND_INSTANCE_SIGNATURE" \
+        --setenv="XDG_CURRENT_DESKTOP=$XDG_CURRENT_DESKTOP" \
+        "$(command -v "$name")" "$@"
+}
+start swaybg -c '#0b1425'
+start swaync
+start waybar

@@ -19,6 +19,7 @@
     pulse.enable = true;
   };
   security.rtkit.enable = true;
+  security.pam.services.hyprlock = { };
   programs.thunar.enable = true;
   programs.dconf.enable = true;
   services.gvfs.enable = true;
