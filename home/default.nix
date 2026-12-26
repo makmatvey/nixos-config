@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [ ./desktop.nix ];
+  imports = [ ./desktop.nix ./editor.nix ];
   home = {
     username = "makmatvey";
     homeDirectory = "/home/makmatvey";
