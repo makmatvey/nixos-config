@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  enabled = id: !(builtins.elem id (builtins.fromJSON (builtins.readFile ./removed.json)));
+in
 {
   imports = [ ./desktop.nix ./editor.nix ];
   home = {
@@ -6,10 +9,13 @@
     homeDirectory = "/home/makmatvey";
     stateVersion = "26.11";
     packages = with pkgs; [
-      firefox vscode discord telegram-desktop
-      codex gh nodejs_24 pnpm zsh starship
-      wl-clipboard grim slurp swaybg
-    ];
+      gh nodejs_24 pnpm zsh starship
+      wl-clipboard grim slurp swaybg flameshot
+    ] ++ lib.optional (enabled "firefox") firefox
+      ++ lib.optional (enabled "code") vscode
+      ++ lib.optional (enabled "discord") discord
+      ++ lib.optional (enabled "org.telegram.desktop") telegram-desktop
+      ++ lib.optional (enabled "graphite-codex") codex;
   };
   programs.home-manager.enable = true;
   programs.bash = {

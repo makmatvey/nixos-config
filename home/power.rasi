@@ -1,0 +1,22 @@
+* {
+    font: "Segoe UI, JetBrainsMono Nerd Font 11";
+    text-color: #dbe9f5;
+    background-color: transparent;
+}
+window {
+    location: northwest;
+    anchor: northwest;
+    x-offset: 8px;
+    y-offset: 6px;
+    width: 233px;
+    border: 1px;
+    border-color: #38556b;
+    border-radius: 15px;
+    background-color: #0e1823fc;
+    padding: 7px;
+}
+mainbox { children: [ listview ]; }
+listview { columns: 1; lines: 3; fixed-height: false; spacing: 3px; scrollbar: false; }
+element { padding: 11px 14px; border-radius: 9px; children: [ element-text ]; }
+element selected { background-color: #23445b; }
+element-text selected { text-color: #c1e9ff; }

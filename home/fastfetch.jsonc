@@ -1,0 +1,31 @@
+{
+  "logo": {
+    "type": "builtin",
+    "source": "NixOS",
+    "padding": { "left": 1, "right": 4 },
+    "color": { "1": "38;2;137;211;255", "2": "38;2;90;127;167" }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;142;214;255", "title": "38;2;205;231;248" },
+    "key": { "width": 14 }
+  },
+  "modules": [
+    "break",
+    "title",
+    "separator",
+    { "type": "os", "key": "  System", "format": "{name} {version-id}" },
+    { "type": "kernel", "key": "  Kernel" },
+    { "type": "wm", "key": "  Desktop" },
+    { "type": "terminal", "key": "  Terminal" },
+    { "type": "shell", "key": "  Shell" },
+    { "type": "uptime", "key": "  Uptime" },
+    "break",
+    { "type": "cpu", "key": "  CPU", "format": "{name}" },
+    { "type": "gpu", "key": "󰢮  GPU", "format": "{name}" },
+    { "type": "memory", "key": "  Memory", "format": "{used} / {total}" },
+    { "type": "display", "key": "󰍹  Display", "format": "{width} × {height}  {refresh-rate} Hz" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

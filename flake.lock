@@ -40,7 +40,29 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "windscribe": "windscribe"
+      }
+    },
+    "windscribe": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797380413,
+        "narHash": "sha256-W/ivGL7zM88ZkfV/QbtYRdsKPgZ9yBuZgMkmcD+0EwY=",
+        "owner": "ParkerrDev",
+        "repo": "nixpkgs-windscribe",
+        "rev": "403e65248b4b50685f4a72a6fce9f6b009fa6cb2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ParkerrDev",
+        "repo": "nixpkgs-windscribe",
+        "rev": "403e65248b4b50685f4a72a6fce9f6b009fa6cb2",
+        "type": "github"
       }
     }
   },

@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   boot.loader = {
     systemd-boot.enable = true;
     systemd-boot.configurationLimit = 8;
     efi.canTouchEfiVariables = false;
-    timeout = 5;
+    timeout = 0;
   };
 
   time.timeZone = "Europe/Minsk";
@@ -32,7 +32,7 @@
 
   programs.git.enable = true;
   environment.systemPackages = with pkgs; [
-    curl wget neovim pciutils usbutils efibootmgr btrfs-progs
+    curl wget pciutils usbutils efibootmgr btrfs-progs
     socat tmux ripgrep jq
-  ];
+  ] ++ lib.optional (!(builtins.elem "nvim" (builtins.fromJSON (builtins.readFile ../removed.json)))) neovim;
 }

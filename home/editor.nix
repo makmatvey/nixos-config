@@ -5,6 +5,7 @@
     typescript-language-server nixd nixfmt
   ];
   xdg.configFile."nvim/init.lua".text = ''
+    vim.opt.guifont = "JetBrainsMono Nerd Font Mono:h11"
     vim.g.mapleader = " "
     vim.g.maplocalleader = "\\"
     vim.opt.rtp:prepend("${pkgs.vimPlugins.lazy-nvim}")

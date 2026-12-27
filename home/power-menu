@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+selection=$(printf '%s\n' '    Lock' '    Reboot' '    Shut down' |
+    rofi -dmenu -no-custom -format i -hover-select -me-select-entry "" -me-accept-entry MousePrimary -theme "$HOME/.config/rofi/power.rasi") || exit 0
+case "$selection" in
+    0) hyprctl dispatch 'hl.dsp.exec_cmd("hyprlock --immediate-render")' ;;
+    1) hyprctl dispatch 'hl.dsp.exec_cmd("systemctl reboot")' ;;
+    2) hyprctl dispatch 'hl.dsp.exec_cmd("systemctl poweroff")' ;;
+esac

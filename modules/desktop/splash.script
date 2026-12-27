@@ -1,0 +1,31 @@
+Window.SetBackgroundTopColor(0.02, 0.04, 0.09);
+Window.SetBackgroundBottomColor(0.01, 0.04, 0.07);
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+landscape = Image("background.png");
+factor = Window.GetWidth() / landscape.GetWidth();
+if (Window.GetHeight() / landscape.GetHeight() > factor)
+    factor = Window.GetHeight() / landscape.GetHeight();
+scene = landscape.Scale(landscape.GetWidth() * factor, landscape.GetHeight() * factor);
+background = Sprite(scene);
+background.SetPosition(cx - scene.GetWidth() / 2, cy - scene.GetHeight() / 2, -100);
+background.SetOpacity(0.60);
+
+medallion = Sprite(Image("medallion.png"));
+medallion.SetPosition(cx - 160, cy - 160, 0);
+snowflake = Image("special://logo");
+emblem = Sprite(snowflake.Scale(112, 112));
+emblem.SetPosition(cx - 56, cy - 56, 1);
+arc = Image("orbit.png");
+ring = Sprite(arc);
+ring.SetPosition(cx - 100, cy - 100, 2);
+angle = 0;
+status = "normal";
+
+fun refresh_callback () {
+    if (status == "normal") {
+        global.angle = (angle + 0.085) % 6.283185;
+        ring.SetImage(arc.Rotate(angle));
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
