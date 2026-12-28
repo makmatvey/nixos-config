@@ -251,7 +251,7 @@ if search_only:
   padding: 14px 16px 12px;
 }
 #palette *, menu, menuitem, tooltip label {
-  font-family: "Segoe UI", Arial, "JetBrainsMono Nerd Font", sans-serif;
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
   font-size: 13px;
   font-weight: 500;
   text-shadow: none;

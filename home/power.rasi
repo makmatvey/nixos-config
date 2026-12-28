@@ -1,5 +1,5 @@
 * {
-    font: "Segoe UI, JetBrainsMono Nerd Font 11";
+    font: "JetBrainsMono Nerd Font 11";
     text-color: #dbe9f5;
     background-color: transparent;
 }

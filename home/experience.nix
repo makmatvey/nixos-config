@@ -2,39 +2,6 @@
 let
   enabled = id: !(builtins.elem id (builtins.fromJSON (builtins.readFile ./removed.json)));
   dock = import ./dock.nix { inherit pkgs; };
-  # Warm only the immutable binaries measured on this USB-attached SSD.
-  startupFiles = lib.optionals (enabled "firefox") [
-    "${pkgs.firefox}/lib/firefox/libxul.so"
-    "${pkgs.firefox}/lib/firefox/omni.ja"
-    "${pkgs.firefox}/lib/firefox/browser/omni.ja"
-  ] ++ lib.optional (enabled "org.telegram.desktop")
-    "${pkgs.telegram-desktop}/bin/.Telegram-wrapped";
-  warmCache = pkgs.writeText "warm-app-cache.py" ''
-    import os
-    import sys
-
-    def memory_available():
-        with open("/proc/meminfo") as mem:
-            return any(line.startswith("MemAvailable:") and int(line.split()[1]) >= 4 * 1024**2
-                       for line in mem)
-
-    step = 256 * 1024
-    budget = 768 * 1024**2
-    requested = 0
-    for path in sys.argv[1:]:
-        try:
-            with open(path, "rb") as f:
-                end = min(os.fstat(f.fileno()).st_size, budget - requested)
-                for offset in range(0, end, step):
-                    if offset % (16 * 1024**2) == 0 and not memory_available():
-                        sys.exit(0)
-                    size = min(step, end - offset)
-                    os.posix_fadvise(f.fileno(), offset, size, os.POSIX_FADV_WILLNEED)
-                    requested += size
-        except OSError as error:
-            print(error, file=sys.stderr)
-    print(f"Requested {requested // 1024**2} MiB of reclaimable file cache")
-  '';
   launcher = pkgs.writeShellScriptBin "graphite-apps" ''
     if systemctl --user start graphite-launcher.service &&
        systemctl --user kill --kill-whom=main --signal=SIGUSR1 graphite-launcher.service; then
@@ -57,16 +24,6 @@ in
       ExecStart = "${dock}/bin/graphite-dock --apps-server";
       TimeoutStartSec = 5;
       Slice = "app.slice";
-    };
-  };
-  systemd.user.services.graphite-warm-cache = {
-    Unit.Description = "Warm frequently used application files after login";
-    Service = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.python3}/bin/python3 -I ${warmCache} ${lib.concatStringsSep " " startupFiles}";
-      Nice = 19;
-      IOSchedulingClass = "idle";
-      Slice = "background.slice";
     };
   };
   home.pointerCursor = {

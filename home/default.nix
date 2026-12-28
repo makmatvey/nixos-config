@@ -13,6 +13,7 @@ in
       wl-clipboard grim slurp swaybg flameshot
     ] ++ lib.optional (enabled "firefox") firefox
       ++ lib.optional (enabled "code") vscode
+      ++ lib.optional (enabled "obsidian") obsidian
       ++ lib.optional (enabled "discord") discord
       ++ lib.optional (enabled "org.telegram.desktop") telegram-desktop
       ++ lib.optional (enabled "graphite-codex") codex;

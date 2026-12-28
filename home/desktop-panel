@@ -28,4 +28,4 @@ else
     graphite-dock --init-panel
 fi
 start waybar -c "$HOME/.config/graphite-dock/waybar.json" -s "$HOME/.config/waybar/style.css"
-systemctl --user start --no-block graphite-launcher.service graphite-warm-cache.service
+systemctl --user start --no-block graphite-launcher.service

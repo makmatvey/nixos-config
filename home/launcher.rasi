@@ -1,5 +1,5 @@
 * {
-    font: "Segoe UI 11";
+    font: "JetBrainsMono Nerd Font 11";
     background-color: transparent;
     text-color: #d9e5ed;
     border-color: #435460;
@@ -25,7 +25,7 @@ prompt { text-color: #9ddcff; font: "JetBrainsMono Nerd Font 14"; }
 entry {
     placeholder: "Search applications";
     placeholder-color: #a1b2bf;
-    font: "Segoe UI 12";
+    font: "JetBrainsMono Nerd Font 12";
     vertical-align: 0.5;
 }
 listview {
@@ -44,6 +44,6 @@ element {
     children: [ element-icon, element-text ];
 }
 element-icon { size: 49px; horizontal-align: 0.5; }
-element-text { horizontal-align: 0.5; vertical-align: 0.5; font: "Segoe UI 10"; }
+element-text { horizontal-align: 0.5; vertical-align: 0.5; font: "JetBrainsMono Nerd Font 10"; }
 element selected { background-color: #2b4252; }
 element-text selected { text-color: #ccecff; }

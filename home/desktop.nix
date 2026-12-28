@@ -17,21 +17,56 @@ in {
       user_pref("font.name.monospace.x-cyrillic", "Consolas");
     '';
     "${firefoxProfile}/chrome/userChrome.css".text = ''
-      :root { font-family: "Segoe UI", sans-serif !important; }
+      :root {
+        font-family: "Segoe UI", sans-serif !important;
+        font-weight: 600 !important;
+      }
+      .tab-label, #urlbar-input, .toolbarbutton-text {
+        font-weight: 600 !important;
+      }
     '';
     "gtk-4.0/settings.ini".text = ''
       [Settings]
-      gtk-font-name=Segoe UI 10
+      gtk-font-name=JetBrainsMono Nerd Font 10
+    '';
+    "fontconfig/conf.d/51-firefox.conf".text = ''
+      <fontconfig>
+        <match target="pattern">
+          <test name="prgname" compare="contains"><string>firefox</string></test>
+          <test name="family" qual="first"><string>system-ui</string></test>
+          <edit name="family" mode="prepend" binding="strong"><string>Segoe UI</string></edit>
+        </match>
+        <match target="pattern">
+          <test name="prgname" compare="contains"><string>firefox</string></test>
+          <test name="family" qual="first"><string>sans-serif</string></test>
+          <edit name="family" mode="prepend" binding="strong"><string>Segoe UI</string></edit>
+        </match>
+        <match target="pattern">
+          <test name="prgname" compare="contains"><string>firefox</string></test>
+          <test name="family" qual="first"><string>serif</string></test>
+          <edit name="family" mode="prepend" binding="strong"><string>Times New Roman</string></edit>
+        </match>
+        <match target="pattern">
+          <test name="prgname" compare="contains"><string>firefox</string></test>
+          <test name="family" qual="first"><string>monospace</string></test>
+          <edit name="family" mode="prepend" binding="strong"><string>Consolas</string></edit>
+        </match>
+      </fontconfig>
     '';
     "fontconfig/conf.d/53-system-ui.conf".text = ''
       <fontconfig>
         <alias binding="strong">
           <family>system-ui</family>
-          <prefer><family>Segoe UI</family><family>Arial</family></prefer>
+          <prefer><family>JetBrainsMono Nerd Font</family></prefer>
         </alias>
       </fontconfig>
     '';
     "${firefoxProfile}/chrome/userContent.css".text = ''
+      @-moz-document url-prefix("https://"), url-prefix("http://"),
+                     url("about:newtab"), url("about:home") {
+        body { -webkit-text-stroke-width: 0.18px; }
+      }
+
       /* Keep manual shortcuts and the native add control, including on a full row. */
       @-moz-document url("about:newtab"), url("about:home") {
         .top-sites-list > .top-site-outer:not(.pinned-cell, .add-button-tile, :has(.title.pinned)) {
@@ -74,7 +109,7 @@ in {
   };
   gtk = {
     enable = true;
-    font = { name = "Segoe UI"; size = 10; };
+    font = { name = "JetBrainsMono Nerd Font"; size = 10; };
     iconTheme = { name = "Papirus-Dark"; package = pkgs.papirus-icon-theme; };
     gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
     gtk4.enable = false;
@@ -82,17 +117,17 @@ in {
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
     accent-color = "blue";
-    font-name = "Segoe UI 10";
-    monospace-font-name = "Consolas 11";
+    font-name = "JetBrainsMono Nerd Font 10";
+    monospace-font-name = "JetBrainsMono Nerd Font 11";
   };
   home.sessionPath = [ "$HOME/.local/bin" ];
   home.packages = with pkgs; [ hyprlock corefonts vista-fonts ];
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      sansSerif = [ "Segoe UI" "Arial" ];
-      serif = [ "Times New Roman" ];
-      monospace = [ "Consolas" "JetBrainsMono Nerd Font" ];
+      sansSerif = [ "JetBrainsMono Nerd Font" ];
+      serif = [ "JetBrainsMono Nerd Font" ];
+      monospace = [ "JetBrainsMono Nerd Font" ];
     };
   };
   xdg.mimeApps = {

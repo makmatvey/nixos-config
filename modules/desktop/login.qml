@@ -81,21 +81,21 @@ Rectangle {
                 anchors.verticalCenterOffset: -63
                 text: Qt.formatTime(root.now, "HH:mm")
                 color: "#f1f8ff"
-                font.family: "Segoe UI"
+                font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 96
             }
             Text {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: 9
                 text: Qt.formatDate(root.now, "dddd, dd MMMM")
-                font.family: "Segoe UI"
+                font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 21
                 color: "#b2dcf3"
             }
             TextInput {
                 id: username
                 text: userModel.lastUser || "makmatvey"
-                font.family: "Segoe UI"
+                font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 20
                 color: activeFocus ? "#96d9ff" : "#e0edf8"
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -130,7 +130,7 @@ Rectangle {
                     horizontalAlignment: TextInput.AlignHCenter
                     clip: true
                     color: "#ebf5ff"
-                    font.family: "Segoe UI"
+                    font.family: "JetBrainsMono Nerd Font"
                     font.pixelSize: 22
                     echoMode: TextInput.Password
                     passwordCharacter: "●"
@@ -147,7 +147,7 @@ Rectangle {
                     visible: password.text.length === 0
                     text: root.busy ? "Signing in…" : "Password"
                     color: "#d3e2ed"
-                    font.family: "Segoe UI"
+                    font.family: "JetBrainsMono Nerd Font"
                     font.pixelSize: 18
                 }
                 Rectangle {
@@ -161,7 +161,7 @@ Rectangle {
                     Text {
                         anchors.centerIn: parent
                         text: "→"
-                        font.family: "Segoe UI"
+                        font.family: "JetBrainsMono Nerd Font"
                         font.pixelSize: 25
                         color: "#0b1620"
                     }
@@ -180,7 +180,7 @@ Rectangle {
                 anchors.verticalCenterOffset: 215
                 color: root.errorMessage ? "#ffb1b8" : "#9fbdd2"
                 text: root.errorMessage || "US / RU   ·   Alt + Shift"
-                font.family: "Segoe UI"
+                font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 15
             }
         }
@@ -206,7 +206,7 @@ Rectangle {
                         id: actionText
                         anchors.centerIn: parent
                         text: parent.armed ? "Confirm " + parent.modelData.toLowerCase() : parent.modelData
-                        font.family: "Segoe UI"
+                        font.family: "JetBrainsMono Nerd Font"
                         font.pixelSize: 16
                         color: "#e3eff8"
                     }
