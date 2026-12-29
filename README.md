@@ -1,48 +1,42 @@
-# NixOS 26.11 · Hyprland
+# NixOS — рабочий стол на Hyprland
 
-Мой конфиг для настольного ПК. SDDM для входа, Waybar и собственный док для запуска приложений. Настройки пользователя и программы собраны в Home Manager.
+![NixOS](https://img.shields.io/badge/NixOS-26.11-5277C3?logo=nixos&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland-Wayland-00A4A6?logo=hyprland&logoColor=white)
+![Home Manager](https://img.shields.io/badge/Home_Manager-26.11-7EBAE4?logo=nixos&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Dock-3776AB?logo=python&logoColor=white)
 
-## Применение
+Конфигурация NixOS с панелью Waybar, собственным доком на Python и меню приложений. Система и пользовательское окружение собираются отдельно через **Nix Flakes**.
 
-Перед установкой на другой ПК замени [конфигурацию оборудования](hosts/desktop/hardware-configuration.nix) и [SSH-ключ](modules/system/laptop.pub) на свои.
+## 📂 Где что настроить
 
-```bash
-cd ~/nixos-config
-sudo nixos-rebuild switch --flake .#desktop
-home-manager switch --flake .#makmatvey
-```
-
-Если менял только `home/`, достаточно последней команды. Новые файлы добавь через `git add`, чтобы Nix включил их в сборку.
-
-## Где что менять
-
-| Файл | Настройки |
+| Компонент | Файлы |
 | --- | --- |
-| [hosts/desktop/default.nix](hosts/desktop/default.nix) | Системные модули |
-| [hosts/desktop/performance.nix](hosts/desktop/performance.nix) | Запись на SSD, zram, питание Wi-Fi и ресурсы сборок Nix |
-| [modules/hardware/desktop.nix](modules/hardware/desktop.nix) | Ядро, AMD P-State, NVIDIA и правила udev для Apacer |
-| [home/desktop.nix](home/desktop.nix) | Приложения и настройки рабочего стола |
-| [home/hyprland.lua](home/hyprland.lua) | Горячие клавиши и монитор MSI G255F, 1920×1080 при 180 Гц |
-| [home/dock.py](home/dock.py) | Док и меню приложений |
+| Система | [Хост](hosts/desktop/) · [Драйверы](modules/hardware/desktop.nix) · [Производительность](hosts/desktop/performance.nix) |
+| Рабочий стол | [Hyprland](home/hyprland.lua) · [Waybar](home/waybar.json) · [Док](home/dock.py) |
+| Приложения | [Home Manager](home/default.nix) · [Настройки программ](home/desktop.nix) |
 
-**Super + F1** открывает список сочетаний клавиш. **Super + Enter** запускает Kitty, **Super + Space** открывает поиск приложений.
-
-## Проверка производительности
-
-После правок udev в initrd используй `sudo nixos-rebuild boot --flake .#desktop` и перезагрузись. Для этих настроек достаточно системной сборки. После загрузки проверь значения.
+## 🚀 Как применить
 
 ```bash
-lsblk -d -o NAME,MODEL,ROTA,SCHED
-grep . /sys/block/sd*/queue/{rotational,wbt_lat_usec}
-sysctl vm.dirty_background_bytes vm.dirty_bytes vm.swappiness vm.page-cluster
-nix config show | grep -E '^(cores|max-jobs) '
-systemctl show nix-daemon.service -p Slice
+git clone https://github.com/makmatvey/nixos-config.git
+cd nixos-config
 ```
 
-Для Apacer AS350 на ядре 7.4 ожидаются `rotational=0` и `wbt_lat_usec=2000`. Пороги записи составляют 64 и 256 МиБ. Параметры `swappiness=120` и `page-cluster=0` действуют только при использовании zram без дискового swap и без выгрузки zram на диск.
+> **Перед сборкой** замените [конфигурацию оборудования](hosts/desktop/hardware-configuration.nix) и [публичный SSH-ключ](modules/system/laptop.pub) на свои. Проверьте драйверы AMD и NVIDIA. Замените `makmatvey` на своё имя пользователя в [flake.nix](flake.nix), [системе](modules/system/base.nix), [Home Manager](home/default.nix) и [теме SDDM](modules/desktop/login.qml).
 
-Nix запускает до двух локальных сборок и передаёт каждой `NIX_BUILD_CORES=6`. При конкуренции за CPU у `nixbuild.slice` половина веса `user.slice`. Для одной большой сборки можно разово передать `nix build` параметры `--max-jobs 1 --cores 12`.
+Если создали новые файлы, добавьте их через `git add` перед сборкой.
 
-## Откат
+```bash
+sudo nixos-rebuild switch --flake .#desktop
+home-manager switch --flake ".#$USER"
+```
 
-Для отката системы выполни `sudo nixos-rebuild switch --rollback`. Для отката Home Manager найди предыдущее поколение через `home-manager generations` и запусти `activate` из его каталога.
+Если меняли только `home/`, достаточно второй команды.
+
+## ⌨️ Горячие клавиши
+
+| Сочетание | Действие |
+| --- | --- |
+| <kbd>Super</kbd> + <kbd>Space</kbd> | Найти приложение |
+| <kbd>Super</kbd> + <kbd>Enter</kbd> | Открыть Kitty |
+| <kbd>Super</kbd> + <kbd>F1</kbd> | Показать [все сочетания](home/shortcuts.txt) |
