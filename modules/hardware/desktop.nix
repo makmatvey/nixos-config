@@ -1,9 +1,13 @@
 { config, pkgs, ... }:
 let
   # This USB/SATA bridge reports the AS350 as a rotating disk to the kernel.
-  # Match the ATA identity, not an unstable /dev/sdX name. Apply before mounting Btrfs.
+  # Match the ATA identity before mounting Btrfs. The writeback controller
+  # has already picked the HDD target (75000 us) by the time udev runs.
+  # Reset that target to the kernel default after correcting rotational.
+  apacerMatch = ''ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_MODEL}=="Apacer_AS350_512GB", ENV{ID_ATA_ROTATION_RATE_RPM}=="0"'';
   apacerRule = ''
-    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_MODEL}=="Apacer_AS350_512GB", ENV{ID_ATA_ROTATION_RATE_RPM}=="0", ATTR{queue/rotational}="0"
+    ${apacerMatch}, ATTR{queue/rotational}="0"
+    ${apacerMatch}, ATTR{queue/wbt_lat_usec}=="75000", ATTR{queue/wbt_lat_usec}="-1"
   '';
 in {
   boot.initrd.services.udev.rules = apacerRule;

@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./performance.nix
     ../../modules/system/base.nix
     ../../modules/hardware/desktop.nix
     ../../modules/desktop/hyprland.nix
